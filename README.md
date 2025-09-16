@@ -46,3 +46,7 @@ To run this app locally, you'll need to follow these steps:
 * **CSS:** For styling and layout.
 * **JavaScript:** For handling the movie search, managing the watchlist, and interacting with the OMDb API.
 * **OMDb API:** The movie database used to fetch movie information.
+
+## API Key
+
+This project includes a demo API key for testing. Do not use in production. If the key stops working, register and request your own from the OMDb API website.
