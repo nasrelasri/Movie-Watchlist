@@ -40,8 +40,18 @@ async function fetchMovies(query, container) {
     // Check cache first
     const cachedResults = getCachedSearch(query);
     if (cachedResults) {
-      // Render from cache immediately
-      renderMovies(cachedResults, container, false);
+      // Render from cache with pagination if needed
+      const paginationContainer = document.getElementById("paginationContainer");
+      if (paginationContainer && cachedResults.length > PAGINATION_CONFIG.ITEMS_PER_PAGE) {
+        initPagination(cachedResults, paginationContainer, (pageItems) => {
+          renderMovies(pageItems, container, false);
+        });
+      } else {
+        renderMovies(cachedResults, container, false);
+        if (paginationContainer) {
+          paginationContainer.innerHTML = "";
+        }
+      }
       return;
     }
 
@@ -60,10 +70,27 @@ async function fetchMovies(query, container) {
     if (data.Response === "True" && data.Search) {
       // Cache the results
       setCachedSearch(query, data.Search);
-      renderMovies(data.Search, container, false);
+      
+      // Initialize pagination if there are results
+      const paginationContainer = document.getElementById("paginationContainer");
+      if (paginationContainer && data.Search.length > PAGINATION_CONFIG.ITEMS_PER_PAGE) {
+        initPagination(data.Search, paginationContainer, (pageItems) => {
+          renderMovies(pageItems, container, false);
+        });
+      } else {
+        // No pagination needed, render all results
+        renderMovies(data.Search, container, false);
+        if (paginationContainer) {
+          paginationContainer.innerHTML = "";
+        }
+      }
     } else {
       // No results found
       showEmptyState(container, false);
+      const paginationContainer = document.getElementById("paginationContainer");
+      if (paginationContainer) {
+        paginationContainer.innerHTML = "";
+      }
     }
   } catch (error) {
     console.error("Error fetching movies:", error);

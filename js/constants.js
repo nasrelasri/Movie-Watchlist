@@ -89,3 +89,15 @@ const PERFORMANCE_CONFIG = {
   LAZY_LOAD_THRESHOLD: 0.1
 };
 
+/**
+ * Pagination configuration
+ * @type {Object}
+ */
+const PAGINATION_CONFIG = {
+  /** Number of items per page */
+  ITEMS_PER_PAGE: 10,
+  
+  /** Maximum number of pages to show in pagination controls */
+  MAX_PAGES_TO_SHOW: 5
+};
+

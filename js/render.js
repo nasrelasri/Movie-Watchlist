@@ -103,37 +103,45 @@ function renderMovies(movies, container, isWatchlistPage = false) {
             const placeholderSrc = "assets/NA.png";
             const useLazyLoad = poster !== placeholderSrc && PERFORMANCE_CONFIG.LAZY_LOAD_IMAGES;
 
+            const year = details.Year && details.Year !== "N/A" ? escapeHtml(details.Year) : "";
+            
             return `
-              <div class="w-full max-w-4xl mx-auto flex flex-col gap-0 py-6 border-b border-gray-300 last:border-b-0" data-imdb-id="${
+              <div class="movie-card w-full max-w-4xl flex flex-col gap-0 py-4 sm:py-6 border-b border-gray-300 last:border-b-0 transition-all duration-300 hover:bg-gray-50 hover:shadow-md rounded-lg px-2 sm:px-4" data-imdb-id="${
                 details.imdbID
-              }">
-                  <div class="flex flex-row gap-6 items-start">
-                      <img 
-                        src="${useLazyLoad ? placeholderSrc : poster}" 
-                        alt="${title} poster" 
-                        class="w-28 h-40 object-cover rounded border flex-shrink-0 ${useLazyLoad ? 'lazy-image' : ''}" 
-                        loading="lazy" 
-                        ${useLazyLoad ? `data-src="${poster}"` : ''}
-                        onerror="this.src='assets/NA.png'; this.onerror=null;"
-                        decoding="async"
-                      >
-                      <div class="flex flex-col flex-1 min-w-0">
-                          <div class="flex flex-row items-center justify-between flex-wrap gap-2">
-                              <h3 class="text-lg font-semibold text-gray-800 truncate">${title}</h3>
+              }" data-rating="${rating !== "N/A" ? parseFloat(rating) : 0}" data-year="${year || 0}">
+                  <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 items-start">
+                      <div class="relative flex-shrink-0 w-full sm:w-auto">
+                          <img 
+                            src="${useLazyLoad ? placeholderSrc : poster}" 
+                            alt="${title} poster" 
+                            class="movie-poster w-full sm:w-28 h-48 sm:h-40 object-cover rounded-lg border-2 border-gray-200 shadow-md transition-all duration-300 hover:scale-105 hover:shadow-lg hover:border-blue-400 ${useLazyLoad ? 'lazy-image' : ''}" 
+                            loading="lazy" 
+                            ${useLazyLoad ? `data-src="${poster}"` : ''}
+                            onerror="this.src='assets/NA.png'; this.onerror=null;"
+                            decoding="async"
+                          >
+                      </div>
+                      <div class="flex flex-col flex-1 min-w-0 w-full sm:w-auto">
+                          <div class="flex flex-row items-start justify-between flex-wrap gap-2 mb-2">
+                              <h3 class="text-lg sm:text-xl font-semibold text-gray-800 truncate flex-1 min-w-0">${title}</h3>
+                              ${year ? `<span class="text-gray-500 text-sm font-medium whitespace-nowrap">${year}</span>` : ""}
                           </div>
-                          ${genre ? `<p class="text-left text-gray-700 text-sm">${genre}</p>` : ""}
-                          <div class="flex flex-row flex-wrap gap-4 justify-between items-center text-sm text-gray-600 mt-3 mb-4">
-                              <span class="text-yellow-500 font-medium text-base flex-shrink-0">⭐ ${rating}</span>
-                              ${runtime ? `<span>${runtime}</span>` : ""}
+                          ${genre ? `<p class="text-left text-gray-600 text-sm mb-3">${genre}</p>` : ""}
+                          <div class="flex flex-row flex-wrap gap-3 sm:gap-4 items-center text-sm text-gray-600 mb-3 sm:mb-4">
+                              <span class="text-yellow-500 font-medium text-base flex-shrink-0 flex items-center gap-1">
+                                <span>⭐</span>
+                                <span>${rating}</span>
+                              </span>
+                              ${runtime ? `<span class="text-gray-500">${runtime}</span>` : ""}
                               <button 
-                                class="max-w-3xs ${buttonClass} font-bold rounded cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" 
+                                class="movie-action-btn ml-auto ${buttonClass} font-bold rounded-md px-3 py-1.5 sm:px-4 sm:py-2 cursor-pointer transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 active:scale-95 whitespace-nowrap min-w-[100px] flex-shrink-0" 
                                 data-action="${buttonAction}"
                                 data-imdb-id="${details.imdbID}"
                                 aria-label="${buttonAction === "add" ? "Add to watchlist" : "Remove from watchlist"}"
                                 tabindex="0"
                               >${buttonText}</button>
                           </div>
-                          ${plot ? `<p class="text-gray-700 text-sm mt-1 line-clamp-3 text-left">${plot}</p>` : ""}
+                          ${plot ? `<p class="text-gray-700 text-sm mt-1 line-clamp-2 sm:line-clamp-3 text-left leading-relaxed">${plot}</p>` : ""}
                       </div>
                   </div>
               </div>
